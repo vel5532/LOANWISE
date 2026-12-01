@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LoanWise Pro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap">
+<style>
+:root{--bg:#f4f5f8;--sf:#fff;--ink:#14213a;--mute:#66728a;--ln:#dde2ec;--ac:#8a6a22;--ok:#1f7a54;--bad:#b3392f;--nav:#0e1b2e;--navink:#c8d1e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1424;--sf:#122038;--ink:#e8edf6;--mute:#8d9bb5;--ln:#243452;--ac:#d4b270;--ok:#4fc08d;--bad:#f07a6e;--nav:#08101e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1424;--sf:#122038;--ink:#e8edf6;--mute:#8d9bb5;--ln:#243452;--ac:#d4b270;--ok:#4fc08d;--bad:#f07a6e;--nav:#08101e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;display:flex;min-height:100vh}
+nav{width:210px;background:var(--nav);padding:22px 12px;flex:none}
+nav h1{font:600 19px "Source Serif 4",Georgia,serif;color:#fff;margin:0 8px 18px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--navink);padding:9px 10px;border-radius:6px;font:inherit;cursor:pointer}
+nav button:hover{background:#ffffff14}nav button.on{background:#ffffff1f;color:#fff}
+main{flex:1;padding:28px;min-width:0;max-width:1100px}
+h2{font:600 26px "Source Serif 4",Georgia,serif;margin:0 0 4px}h3{font-size:16px;margin:22px 0 10px}
+.sub{color:var(--mute);margin:0 0 20px}
+.hero{background:var(--nav);color:#fff;border-radius:10px;padding:24px;margin-bottom:16px}
+.hero b{font:600 30px "Source Serif 4",Georgia,serif;display:block}
+.bar{height:8px;background:#ffffff26;border-radius:4px;overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;background:#d4b270}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.k{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:14px}.k small{color:var(--mute);display:block}.k b{font:600 21px "Source Serif 4",Georgia,serif}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:16px;margin-bottom:14px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:8px 10px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label{display:block;font-size:13px;color:var(--mute)}input,select{width:100%;padding:8px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+button.b{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:9px 14px;font:inherit;cursor:pointer}button.g{background:none;border:1px solid var(--ln);color:var(--ink);border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.m{color:var(--mute);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){body{flex-direction:column}nav{width:100%;display:flex;overflow-x:auto;padding:10px;gap:4px}nav h1{display:none}nav button{width:auto;white-space:nowrap}main{padding:16px}.cmp{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+:root{--bg:#081426;--sf:#0e1e36;--ink:#e8edf6;--mute:#8393ad;--ln:#1a2c4a;--ac:#5aa0ff;--ok:#3ddc97;--bad:#f2655c;--nav:#0a172b;color-scheme:dark}
+nav{display:flex;flex-direction:column;width:224px;border-right:1px solid var(--ln)}nav h1{font:600 18px "IBM Plex Sans",system-ui,sans-serif;color:#fff;margin:2px 8px 20px}
+nav button{display:flex;gap:10px;align-items:center;padding:10px 12px;margin-bottom:2px}nav button.on{background:#12335f;color:#fff}
+.nf{margin-top:auto;border-top:1px solid var(--ln);padding:14px 8px 0;font-size:13px;color:var(--mute)}.nf b{display:block;color:#fff;font-weight:500}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}.pill{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:8px 12px;font-size:13px}
+.kr{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:14px}.kc{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center}.ic{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;font-size:20px;flex:none}.kc small{color:var(--mute);display:block}.kc b{font-size:22px;font-weight:600;display:block;line-height:1.2}.kc span{font-size:12px;color:var(--ok)}
+.g3{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;margin-bottom:12px}.g4{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px}.cd{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px;min-width:0}.cd h4{margin:0 0 10px;font-size:14px;font-weight:600}
+.lg{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:5px 0}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.pb{display:inline-block;width:70px;height:6px;background:#1c3052;border-radius:3px;vertical-align:middle;margin-right:6px;overflow:hidden}.pb i{display:block;height:100%;background:#3b82f6}
+.st{font-size:12px;padding:2px 8px;border-radius:4px;background:#12335f;color:#7db4ff}.st.y{background:#4a3410;color:#f5b84b}.st.r{background:#4a1b1b;color:#f2858b}.st.gn{background:#0f3a2b;color:var(--ok)}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding-top:8px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mute)}.bars i{display:block;background:#2f6df0;border-radius:3px 3px 0 0;margin-bottom:4px}
+.al{display:flex;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--ln)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr}}@media(max-width:760px){nav{flex-direction:row;width:100%;border:0}.nf,nav h1{display:none}}
+</style></head><body>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const fmt=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+const $=s=>document.querySelector(s),v=id=>$('#'+id).value,nv=id=>parseFloat(v(id))||0;
+let S={loans:[],buys:[],income:0},V='ov',Z={x:2000,l:0,s:'av'};
+try{const t=JSON.parse(localStorage.getItem('lw')||'null');if(t)S=t}catch(e){}
+const save=()=>{try{localStorage.setItem('lw',JSON.stringify(S))}catch(e){}};
+const addM=(m,d0)=>{const d=d0?new Date(d0):new Date();d.setMonth(d.getMonth()+m);return d};
+const ds=d=>d.toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+const emiF=(P,r,n)=>{r/=1200;return r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n};
+const balAfter=(P,r,e,k)=>{r/=1200;return r?P*Math.pow(1+r,k)-e*(Math.pow(1+r,k)-1)/r:P-e*k};
+// unified debts
+function debts(){
+ const a=S.loans.filter(l=>l.bal>0.5).map(l=>({id:l.id,name:l.name,kind:l.cat,bal:l.bal,rate:l.rate,emi:l.emi,mode:l.mode,mat:l.mat,orig:l.orig,src:'l'}));
+ const b=S.buys.map(p=>{const fin=p.price-p.down,k=Math.min(p.paid,p.tenure),bal=Math.max(0,balAfter(fin,p.rate,p.emi,k));return{id:p.id,name:p.name,kind:'Purchase EMI',bal,rate:p.rate,emi:p.emi,mode:'reducing',orig:fin,src:'b'}}).filter(x=>x.bal>0.5);
+ return a.concat(b)}
+function sim(ds0,extra,lump,strat,roll){
+ const d=ds0.map(x=>({...x,b:x.bal,c:null}));let ti=0,m=0;const ser=[ds0.reduce((a,x)=>a+x.bal,0)];
+ const budget=d.reduce((a,x)=>a+x.emi,0)+extra;
+ const ord=()=>d.filter(x=>x.c===null).sort((p,q)=>strat==='sn'?p.b-q.b:q.rate-p.rate);
+ const pay=(x,p)=>{p=Math.min(p,x.b);x.b-=p;if(x.b<.5)x.c=m;return p};
+ if(lump>0){let L=lump;for(const x of ord()){L-=pay(x,L);if(L<=0)break}}
+ while(d.some(x=>x.c===null)&&m<600){
+  m++;let paid=0;
+  d.forEach(x=>{if(x.c!==null)return;x.i=x.b*x.rate/1200;ti+=x.i;x.b+=x.i});
+  d.forEach(x=>{if(x.c!==null)return;const due=(x.mode==='interest'&&!(x.mat&&m>=x.mat))?x.i:(x.mode==='interest'?x.b:x.emi);paid+=pay(x,due)});
+  let pool=roll?Math.max(0,budget-paid):extra;
+  for(const x of ord()){if(pool<=0)break;pool-=pay(x,pool)}ser.push(d.reduce((a,x)=>a+x.b,0));
+ }
+ return{m,ti,ser,never:d.some(x=>x.c===null),ev:d.map(x=>({name:x.name,c:x.c,bal:x.bal}))}}
+const NAV=[['ov','Overview','▦'],['ad','Adviser','🧭'],['ln','All Loans','☰'],['pu','Purchase EMI','🛒'],['si','Fast Closure Simulator','⚡'],['ca','EMI Calculator','🖩']];
+function go(x){V=x;draw()}
+function draw(){
+ $('#nav').innerHTML='<h1>🏦 LoanWise Pro</h1>'+NAV.map(n=>`<button class="${V===n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[2]}</span>${n[1]}</button>`).join('')+'<div class="nf"><b>My finances</b>Data saved on this device</div>';
+ $('#main').innerHTML={ov:ov2,ad,ln,pu,si,ca}[V]();if(V==='si')simOut();if(V==='ca')calc()}
+const dis='<p class="m">Projections are estimates from your inputs, not an official lender payoff quote. Assumes monthly accrual on outstanding principal and that the EMI you enter is paid on time.</p>';
+const COL=['#3b82f6','#ef4444','#f59e0b','#22c55e','#06b6d4'];
+const short=n=>n>=1e7?'₹'+(n/1e7).toFixed(1)+'Cr':n>=1e5?'₹'+(n/1e5).toFixed(1)+'L':n>=1e3?'₹'+Math.round(n/1e3)+'K':'₹'+Math.round(n);
+function ov2(){
+ const D=debts();if(!D.length)return ov();
+ const B=sim(D,0,0,'av',false),out=D.reduce((a,x)=>a+x.bal,0),emi=D.reduce((a,x)=>a+(x.mode==='interest'?x.bal*x.rate/1200:x.emi),0);
+ const orig=D.reduce((a,x)=>a+x.orig,0)+S.loans.filter(l=>l.bal<=.5).reduce((a,l)=>a+l.orig,0),pct=orig?Math.max(0,Math.min(100,(orig-out)/orig*100)):0;
+ const kp=[['📊','#1d4ed8','Outstanding Debt',short(out),D.length+' active debts'],['🗓','#15803d','Monthly Commitment',fmt(emi),fmt(emi/30)+' per day'],['⏳','#6d28d9','Interest Remaining',short(B.ti),'estimated'],['🎯','#b45309','Debt-free by',B.never?'Not set':ds(addM(B.m)),B.never?'check your EMIs':B.m+' months to go'],['✅','#0e7490','Repaid',pct.toFixed(1)+'%',short(orig-out)+' of '+short(orig)]];
+ const s=B.ser,stp=Math.max(1,Math.ceil(s.length/48)),pts=s.filter((_,i)=>i%stp===0||i===s.length-1),mx=Math.max(...pts,1);
+ const xy=pts.map((y,i)=>[44+i/Math.max(pts.length-1,1)*340,14+(1-y/mx)*136]);
+ const ln_=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+ const g={};D.forEach(x=>g[x.kind]=(g[x.kind]||0)+x.bal);const gr=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,5);let off=0;
+ const seg=gr.map((e,i)=>{const p=e[1]/out*100,o=`<circle cx="60" cy="60" r="40" fill="none" stroke="${COL[i]}" stroke-width="16" pathLength="100" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=p;return o}).join('');
+ const top=[...D].sort((a,b)=>b.emi-a.emi).slice(0,4),mxe=Math.max(...top.map(x=>x.emi||x.bal*x.rate/1200),1);
+ const al=[];D.forEach(x=>{if(x.rate>=24)al.push(['▲','#f2655c',x.name+': high interest rate ('+x.rate+'% a year). Consider closing this first.']);if(x.mode==='interest')al.push(['●','#f5b84b',x.name+': interest-only, principal stays at '+fmt(x.bal)+(x.mat?' until the bullet in '+x.mat+' months':'')+'.'])});
+ if(S.income){const r=emi/S.income*100;al.push([r>40?'▲':'ℹ',r>40?'#f2655c':'#5aa0ff','Debt takes '+r.toFixed(0)+'% of your income.'])}
+ if(B.never)al.push(['▲','#f2655c','Some debts do not close on the current EMI. Check the amounts.']);
+ return`<div class="top"><div><h2>Debt Dashboard</h2><p class="sub" style="margin:0">Real-time overview of everything you owe</p></div><div class="pill">As of ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div></div>
+<div class="kr">${kp.map(k=>`<div class="kc"><div class="ic" style="background:${k[1]}55">${k[0]}</div><div><small>${k[2]}</small><b>${k[3]}</b><span>${k[4]}</span></div></div>`).join('')}</div>
+<div class="g3"><div class="cd"><h4>Debt repaid</h4><svg viewBox="0 0 200 120" width="100%"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#1c3052" stroke-width="16"/><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#3ddc97" stroke-width="16" pathLength="100" stroke-dasharray="${pct} 100"/><text x="100" y="88" text-anchor="middle" fill="#3ddc97" font-size="26" font-weight="600">${pct.toFixed(1)}%</text><text x="100" y="108" text-anchor="middle" fill="#8393ad" font-size="11">of borrowed amount</text></svg><div class="lg"><span>Repaid</span><b>${fmt(Math.max(0,orig-out))}</b></div><div class="lg"><span>Remaining</span><b>${fmt(out)}</b></div><div class="lg"><span>Future interest</span><b>${fmt(B.ti)}</b></div></div>
+<div class="cd"><h4>Outstanding balance projection</h4><svg viewBox="0 0 400 180" width="100%"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="44" x2="384" y1="${14+i*45.3}" y2="${14+i*45.3}" stroke="#1a2c4a"/>`).join('')}<path d="${ln_}L384 150L44 150Z" fill="url(#ag)"/><path d="${ln_}" fill="none" stroke="#4d8dff" stroke-width="2"/><g fill="#8393ad" font-size="10"><text x="38" y="18" text-anchor="end">${short(mx)}</text><text x="38" y="153" text-anchor="end">₹0</text><text x="44" y="170">Now</text><text x="384" y="170" text-anchor="end">${ds(addM(B.m))}</text></g></svg></div>
+<div class="cd"><h4>Debt by type</h4><div class="row"><svg viewBox="0 0 120 120" width="120"><circle cx="60" cy="60" r="40" fill="none" stroke="#1c3052" stroke-width="16"/>${seg}<text x="60" y="64" text-anchor="middle" fill="#e8edf6" font-size="12" font-weight="600">${short(out)}</text></svg></div>${gr.map((e,i)=>`<div class="lg"><span><i style="background:${COL[i]}"></i>${e[0]}</span><b>${(e[1]/out*100).toFixed(0)}%</b></div>`).join('')}</div></div>
+<div class="g4"><div class="cd scroll"><h4>Active loans</h4><table><tr><th>Debt</th><th>Outstanding</th><th>EMI</th><th>Progress</th><th>Status</th></tr>${D.map(x=>{const p=x.orig?Math.max(0,Math.min(100,(x.orig-x.bal)/x.orig*100)):0;return`<tr><td>${x.name}</td><td>${fmt(x.bal)}</td><td>${fmt(x.mode==='interest'?x.bal*x.rate/1200:x.emi)}</td><td><span class="pb"><i style="width:${p}%"></i></span>${p.toFixed(0)}%</td><td><span class="st ${x.mode==='interest'?'y':x.rate>=24?'r':'gn'}">${x.mode==='interest'?'Interest-only':x.rate>=24?'High cost':'On track'}</span></td></tr>`}).join('')}</table></div>
+<div class="cd"><h4>Monthly payment by debt</h4><div class="bars">${top.map(x=>{const e=x.mode==='interest'?x.bal*x.rate/1200:x.emi;return`<div><i style="height:${Math.max(6,e/mxe*100)}px"></i>${short(e)}<br>${x.name.slice(0,9)}</div>`}).join('')}</div></div>
+<div class="cd"><h4>Insights</h4>${al.map(a=>`<div class="al"><span style="color:${a[1]}">${a[0]}</span><span>${a[2]}</span></div>`).join('')||'<p class="m">Nothing needs attention right now.</p>'}</div></div>${dis}`}
+function ov(){
+ const D=debts(),B=sim(D,0,0,'av',false),out=D.reduce((a,x)=>a+x.bal,0),emi=D.reduce((a,x)=>a+(x.mode==='interest'?x.bal*x.rate/1200:x.emi),0);
+ const orig=D.reduce((a,x)=>a+x.orig,0)+S.loans.filter(l=>l.bal<=.5).reduce((a,l)=>a+l.orig,0),rep=Math.max(0,orig-out);
+ const pct=orig?Math.min(100,rep/orig*100):0,inc=S.income;
+ if(!D.length)return`<h2>Overview</h2><p class="sub">No debts recorded yet. Add a loan or purchase EMI, or load a sample set to explore.</p><div class="row"><button class="b" onclick="go('ln')">Add a loan</button><button class="g" onclick="demo()">Load sample data</button></div>`;
+ const rows=D.map(x=>{const r=sim([x],0,0,'av',false);return`<tr><td>${x.name}<div class="m">${x.kind}</div></td><td>${fmt(x.bal)}</td><td>${fmt(x.emi)}</td><td>${r.never?'Not closing':ds(addM(r.m))}</td><td>${fmt(r.ti)}</td><td>${r.never?'–':r.m}</td></tr>`}).join('');
+ return`<h2>Overview</h2><p class="sub">Every liability in one place.</p>
+<div class="hero"><small>Projected debt-free date</small><b>${B.never?'Some debts will not close on current payments':ds(addM(B.m))}</b>${B.never?'':'<span>That is '+B.m+' months from now.</span>'}<div class="bar"><i style="width:${pct}%"></i></div><small>${pct.toFixed(0)}% repaid: ${fmt(rep)} of ${fmt(orig)}</small></div>
+<div class="kpis">${[['Outstanding debt',fmt(out)],['Remaining interest (est.)',fmt(B.ti)],['Total future repayment',fmt(out+B.ti)],['Monthly commitment',fmt(emi)],['Daily commitment (÷30)',fmt(emi/30)],['Active debts',D.length+' ('+S.buys.length+' purchase)']].map(k=>`<div class="k"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div>
+<h3>Where does my money go?</h3><div class="box"><div class="f"><div><label>Monthly income (optional)</label><input id="inc" type="number" value="${inc||''}" onchange="S.income=nv('inc');save();draw()"></div></div>${inc?`<p>Debt takes <b class="${emi/inc>.4?'bad':emi/inc>.25?'':'ok'}">${(emi/inc*100).toFixed(0)}%</b> of income; ${fmt(inc-emi)} remains each month. ${emi/inc>.4?'This is a high burden.':emi/inc>.25?'Moderate burden.':'Comfortable range.'}</p>`:'<p class="m">Enter income to see your EMI-to-income ratio.</p>'}<p class="m">Weekly equivalent ${fmt(emi*12/52)} · Daily ${fmt(emi/30)}</p></div>
+<h3>Closure prediction</h3><div class="box scroll"><table><tr><th>Debt</th><th>Outstanding</th><th>EMI</th><th>Closes</th><th>Interest left</th><th>Months</th></tr>${rows}</table></div>
+<h3>Debt-free journey</h3><div class="box">${B.ev.filter(e=>e.c!==null).sort((a,b)=>a.c-b.c).map(e=>{const x=D.find(z=>z.name===e.name);return`<div>${ds(addM(e.c))} – ${e.name} closed <span class="m">(frees ${fmt(x.emi)}/month)</span></div>`}).join('')||'–'}</div>${dis}`}
+function ln(){
+ const L=S.loans.map(l=>{const i=l.bal*l.rate/1200;return`<tr><td>${l.name}<div class="m">${l.cat}${l.mode==='interest'?' · interest-only':''}</div></td><td>${fmt(l.bal)}</td><td>${l.mode==='interest'?fmt(i)+' int.':fmt(l.emi)}</td><td>${l.bal<=.5?'<span class="ok">Closed</span>':l.rate+'%'}</td><td><div class="row" style="justify-content:flex-end"><input id="p${l.id}" type="number" placeholder="Amount" style="width:90px"><button class="g" onclick="payL(${l.id})">Record</button><button class="g" onclick="del('loans',${l.id})">Delete</button></div><div class="m">${(l.hist||[]).length} payments logged</div></td></tr>`}).join('');
+ return`<h2>All Loans</h2><p class="sub">Gold, personal, app, bank and hand loans. Interest-only loans never reduce principal unless you pay above the interest due.</p>
+<div class="box"><div class="f"><div><label>Name</label><input id="n"></div><div><label>Category</label><select id="c">${['Gold Loan','Personal Loan','Bank Loan','NBFC Loan','Instant App Loan','Hand Loan','Business Loan','Vehicle Loan','Home Loan','Education Loan','Credit Card','Other'].map(o=>`<option>${o}</option>`)}</select></div><div><label>Original amount</label><input id="o" type="number"></div><div><label>Outstanding principal</label><input id="b" type="number"></div><div><label>Interest % per year</label><input id="r" type="number" step="0.1"></div><div><label>Repayment type</label><select id="mo"><option value="reducing">EMI (reducing)</option><option value="interest">Interest-only, bullet</option></select></div><div><label>EMI (₹)</label><input id="e" type="number"></div><div><label>Bullet due in (months)</label><input id="mt" type="number"></div><button class="b" onclick="addL()">Add loan</button></div></div>
+<div class="box scroll"><table><tr><th>Loan</th><th>Outstanding</th><th>Monthly</th><th>Rate</th><th>Payment</th></tr>${L||'<tr><td colspan=5 class="m">No loans yet.</td></tr>'}</table></div>${dis}`}
+const irr=(net,e,n)=>{let lo=0,hi=1;for(let i=0;i<60;i++){const r=(lo+hi)/2,pv=r?e*(1-Math.pow(1+r,-n))/r:e*n;pv>net?lo=r:hi=r}return(lo+hi)/2*1200};
+function eff(x){if(x.src==='b'){const p=S.buys.find(b=>b.id===x.id);return Math.max(x.rate,irr(p.price-p.down-p.fee,p.emi,p.tenure))}return x.rate}
+function dl(n,t,mime){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:mime}));a.download=n;a.click()}catch(e){alert('Download is not available in this view. Open the saved copy of the page to export.')}}
+const expJ=()=>dl('loanwise-backup.json',JSON.stringify(S),'application/json');
+const expC=()=>dl('loanwise-debts.csv','Name,Type,Outstanding,Rate,EMI\n'+debts().map(x=>['"'+x.name.replace(/"/g,'""')+'"',x.kind,Math.round(x.bal),x.rate,x.emi].join(',')).join('\n'),'text/csv');
+function impJ(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const t=JSON.parse(r.result);if(!Array.isArray(t.loans)||!Array.isArray(t.buys))throw 0;S=t;save();draw()}catch(e){alert('This file is not a LoanWise backup.')}};r.readAsText(f)}
+function ad(){
+ const D=debts(),bk='<h3>Backup and restore</h3><div class="box"><p class="m">Your data lives only in this browser. Export a copy regularly.</p><div class="row"><button class="g" onclick="expJ()">Export JSON</button><button class="g" onclick="expC()">Export CSV</button><label class="g" style="cursor:pointer;width:auto">Import JSON<input type="file" accept=".json" onchange="impJ(this)" hidden></label></div></div>';
+ if(!D.length)return'<h2>Adviser</h2><p class="sub">Add debts to get advice.</p>'+bk;
+ const out=D.reduce((a,x)=>a+x.bal,0),emi=D.reduce((a,x)=>a+(x.mode==='interest'?x.bal*x.rate/1200:x.emi),0),inc=S.income,B=sim(D,0,0,'av',false);
+ const E=D.map(x=>({...x,e:eff(x)})).sort((a,b)=>b.e-a.e);
+ const hi=E.filter(x=>x.e>=24).reduce((a,x)=>a+x.bal,0)/out,io=D.filter(x=>x.mode==='interest').reduce((a,x)=>a+x.bal,0)/out,dti=inc?emi/inc*100:null;
+ const sc=Math.max(0,100-(dti===null?0:dti>40?30:dti>25?15:0)-Math.round(hi*40)-Math.round(io*10)-(B.never?20:0)),lb=sc>=75?['Healthy','ok']:sc>=50?['Watch closely','']:['Needs action','bad'];
+ const rf=E.filter(x=>x.e>=18&&x.bal>=50000&&x.mode==='reducing').map(x=>({x,s:sim([x],0,0,'av',false).ti-sim([{...x,rate:12}],0,0,'av',false).ti})).filter(r=>r.s>1000);
+ const why=(x,i)=>x.mode==='interest'?'Bullet loan: pay the interest on time and plan the principal before maturity.':i===0?'Highest effective cost. Put extra money here first.':x.e<10?'Cheap debt. Pay the minimum and keep cash for others.':'Pay the minimum; roll freed EMIs here after the costlier debts close.';
+ return`<h2>Adviser</h2><p class="sub">Plain-language guidance from your numbers. This is general information, not licensed financial advice.</p>
+<div class="kr"><div class="kc"><div><small>Debt health score</small><b class="${lb[1]}">${sc}/100</b><span>${lb[0]}</span></div></div><div class="kc"><div><small>Debt-to-income</small><b>${dti===null?'Add income':dti.toFixed(0)+'%'}</b><span>${dti===null?'on Overview':dti>40?'Above the 40% limit':dti>25?'Above the 25% comfort zone':'Within a safe range'}</span></div></div><div class="kc"><div><small>Emergency fund target</small><b>${short(emi*3)} to ${short(emi*6)}</b><span>3 to 6 months of EMIs, plus living costs</span></div></div></div>
+<h3>Payoff priority by true cost</h3><div class="box scroll"><table><tr><th>Debt</th><th>Effective rate</th><th>Outstanding</th><th>Advice</th></tr>${E.map((x,i)=>`<tr><td>${x.name}</td><td class="${x.e>=24?'bad':''}">${x.e.toFixed(1)}%</td><td>${fmt(x.bal)}</td><td style="text-align:left;white-space:normal;min-width:240px">${why(x,i)}</td></tr>`).join('')}</table><p class="m">Purchase EMIs advertised as no-cost still show their true rate once fees are counted.</p></div>
+<h3>Refinance candidates</h3><div class="box">${rf.length?rf.map(r=>`<div class="al"><span>▲</span><span>${r.x.name} at ${r.x.e.toFixed(1)}%: a 12% loan with the same EMI would save about <b>${fmt(r.s)}</b> in interest. Check the foreclosure fee and processing fee first.</span></div>`).join(''):'<p class="m">No loan above 18% with a balance over ₹50,000.</p>'}</div>
+<h3>Rules to follow</h3><div class="box"><div class="al"><span>1</span><span>Do not take a new loan while debt takes more than 40% of income.</span></div><div class="al"><span>2</span><span>Clear debts above 24% before saving for goals; build the emergency fund in parallel.</span></div><div class="al"><span>3</span><span>Never use a new loan to pay an old EMI. Ask lenders for the foreclosure and part-payment rules in writing.</span></div><div class="al"><span>4</span><span>Gold loan: paying only interest keeps the principal unchanged. Note the renewal and maturity dates to avoid auction risk.</span></div><div class="al"><span>5</span><span>Keep every receipt and closure letter until the lender confirms a zero balance.</span></div></div>${bk}`}
+function addL(){const n=v('n').trim(),b=nv('b'),r=nv('r'),mo=v('mo');if(!n||b<=0)return alert('Enter a name and outstanding principal above 0.');
+ if(mo==='reducing'&&nv('e')<=0)return alert('Enter the EMI amount.');
+ S.loans.push({id:Date.now(),name:n,cat:v('c'),orig:nv('o')||b,bal:b,rate:r,mode:mo,emi:nv('e'),mat:nv('mt'),hist:[]});save();draw()}
+function payL(id){const l=S.loans.find(x=>x.id===id),a=parseFloat($('#p'+id).value);if(!(a>0))return alert('Enter the amount you paid.');
+ const i=Math.min(a,l.bal*l.rate/1200),p=Math.min(l.bal,a-i);l.bal-=p;l.hist.push({d:new Date().toISOString().slice(0,10),a,i,p});save();draw()}
+function del(k,id){if(!confirm('Delete this record?'))return;S[k]=S[k].filter(x=>x.id!==id);save();draw()}
+function pu(){
+ const D=S.buys,tot=D.reduce((a,p)=>a+(p.paid<p.tenure?p.emi:0),0);
+ const R=D.map(p=>{const fin=p.price-p.down,total=p.emi*p.tenure+p.fee,d0=new Date(p.d0),days=(addM(p.tenure,d0)-d0)/864e5,left=Math.max(0,p.tenure-p.paid);
+ return`<div class="box"><div class="row" style="justify-content:space-between"><b>${p.name}</b><span class="m">${p.shop||''}</span></div><div class="kpis" style="margin-top:10px">${[['Price',fmt(p.price)],['Interest + fees',fmt(total+p.down-p.price)],['Total cost',fmt(total+p.down)],['Paid so far',fmt(p.down+p.emi*Math.min(p.paid,p.tenure))],['Remaining',fmt(p.emi*left)+' ('+left+' EMIs)'],['Closes',left?ds(addM(left)):'Closed'],['Daily EMI commitment',fmt(p.emi/30)],['Daily financed cost',fmt((total-p.fee)/days)]].map(k=>`<div class="k"><small>${k[0]}</small><b style="font-size:17px">${k[1]}</b></div>`).join('')}</div><p>This costs you <b>${fmt(p.emi/30)}</b> per day in EMI commitment (monthly EMI ÷ 30).</p><div class="row"><button class="g" onclick="emiPaid(${p.id})">Mark next EMI paid</button><button class="g" onclick="del('buys',${p.id})">Delete</button></div></div>`}).join('');
+ return`<h2>Purchase EMI</h2><p class="sub">What did I buy, and what does it really cost?</p>
+<div class="box"><div class="f"><div><label>Product</label><input id="pn"></div><div><label>Shop</label><input id="ps"></div><div><label>Price</label><input id="pp" type="number"></div><div><label>Down payment</label><input id="pd" type="number" value="0"></div><div><label>Interest % per year</label><input id="pr" type="number" step="0.1" value="0"></div><div><label>Tenure (months)</label><input id="pt" type="number"></div><div><label>Fee</label><input id="pf" type="number" value="0"></div><div><label>EMI (blank = calculate)</label><input id="pe" type="number"></div><div><label>First EMI date</label><input id="pdt" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div><label>EMIs already paid</label><input id="pk" type="number" value="0"></div><button class="b" onclick="addB()">Add purchase</button></div></div>
+${D.length?`<div class="k" style="margin-bottom:14px"><small>Combined daily cost of active purchase EMIs</small><b>${fmt(tot/30)} per day · ${fmt(tot)} per month</b></div>`:''}${R}`}
+function addB(){const n=v('pn').trim(),price=nv('pp'),down=nv('pd'),t=nv('pt'),r=nv('pr');if(!n||price<=down||t<1)return alert('Enter a product, a price above the down payment, and tenure.');
+ const e=nv('pe')||emiF(price-down,r,t);S.buys.push({id:Date.now(),name:n,shop:v('ps'),price,down,rate:r,tenure:t,fee:nv('pf'),emi:Math.round(e*100)/100,d0:v('pdt'),paid:nv('pk')});save();draw()}
+function emiPaid(id){const p=S.buys.find(x=>x.id===id);if(p.paid<p.tenure){p.paid++;save();draw()}}
+function si(){const D=debts();if(!D.length)return`<h2>Fast Closure Simulator</h2><p class="sub">Add debts first.</p><button class="b" onclick="go('ln')">Add a loan</button>`;
+ return`<h2>Fast Closure Simulator</h2><p class="sub">Freed-up EMIs roll into the next debt. Minimum payments are always honoured.</p><div class="box"><label>Extra per month: <b id="xl"></b></label><input id="xs" type="range" min="0" max="20000" step="250" value="${Z.x}" oninput="Z.x=+this.value;simOut()"><div class="row" style="margin:10px 0">${[500,1000,2000,5000].map(a=>`<button class="g" onclick="Z.x=${a};$('#xs').value=${a};simOut()">+${a}</button>`).join('')}</div><div class="f"><div><label>One-time lump sum</label><input id="lm" type="number" value="${Z.l}" oninput="Z.l=+this.value||0;simOut()"></div><div><label>Strategy</label><select id="st" onchange="Z.s=this.value;simOut()"><option value="av" ${Z.s==='av'?'selected':''}>Avalanche (highest rate)</option><option value="sn" ${Z.s==='sn'?'selected':''}>Snowball (smallest balance)</option></select></div></div></div><div id="so"></div>${dis}`}
+function simOut(){const D=debts();if(!$('#so'))return;$('#xl').textContent=fmt(Z.x)+' extra';
+ const B=sim(D,0,0,'av',false),A=sim(D,Z.x,Z.l,Z.s,true),sv=B.ti-A.ti;
+ const col=(t,r,x)=>`<div class="box"><b>${t}</b><p>Closure: <b>${r.never?'Does not close':ds(addM(r.m))}</b><br>Total interest: ${fmt(r.ti)}<br>${x||''}</p></div>`;
+ $('#so').innerHTML=`<div class="cmp">${col('Current plan',B,'Payment: '+fmt(D.reduce((a,x)=>a+x.emi,0))+'/month')}${col('Accelerated plan',A,'Payment: '+fmt(D.reduce((a,x)=>a+x.emi,0)+Z.x)+'/month<br>Extra cash needed: '+fmt(Z.x*A.m+Z.l))}</div>${B.never||A.never?'':`<div class="hero"><b>${B.m-A.m} months sooner · ${fmt(sv)} interest saved</b></div>`}`}
+function ca(){return`<h2>EMI Calculator</h2><p class="sub">Compare loan offers by total cost.</p><div class="box"><div class="f"><div><label>Principal</label><input id="cp" type="number" value="300000" oninput="calc()"></div><div><label>Interest % per year</label><input id="cr" type="number" step="0.1" value="12" oninput="calc()"></div><div><label>Tenure (months)</label><input id="ct" type="number" value="24" oninput="calc()"></div><div><label>Method</label><select id="cm" onchange="calc()"><option value="red">Reducing balance</option><option value="flat">Flat interest</option><option value="io">Interest-only + bullet</option></select></div></div></div><div id="co"></div>`}
+function calc(){const P=nv('cp'),r=nv('cr'),n=Math.round(nv('ct')),m=v('cm');if(P<=0||n<1){$('#co').innerHTML='<p class="m">Enter principal and tenure.</p>';return}
+ let rows=[],b=P,ti=0,e;
+ if(m==='flat'){const I=P*r/100*n/12;e=(P+I)/n;for(let k=1;k<=n;k++){b-=P/n;rows.push([k,I/n,P/n,Math.max(0,b)])}ti=I}
+ else if(m==='io'){e=P*r/1200;for(let k=1;k<=n;k++){const last=k===n;rows.push([k,e,last?P:0,last?0:P]);ti+=e}}
+ else{e=emiF(P,r,n);for(let k=1;k<=n;k++){const i=b*r/1200;b-=e-i;ti+=i;rows.push([k,i,e-i,Math.max(0,b)])}}
+ $('#co').innerHTML=`<div class="kpis">${[['Monthly payment',fmt(e)],['Total interest',fmt(ti)],['Total repayment',fmt(P+ti)],['Final payment',ds(addM(n))],['Installments',n]].map(k=>`<div class="k"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div><h3>Amortization schedule</h3><div class="box scroll" style="max-height:340px;overflow-y:auto"><table><tr><th>#</th><th>Interest</th><th>Principal</th><th>Balance</th></tr>${rows.map(x=>`<tr><td>${x[0]}</td><td>${fmt(x[1])}</td><td>${fmt(x[2])}</td><td>${fmt(x[3])}</td></tr>`).join('')}</table></div>`}
+function demo(){const t=Date.now();S.loans=[{id:t,name:'Gold loan (sample)',cat:'Gold Loan',orig:100000,bal:100000,rate:9.5,mode:'interest',emi:0,mat:12,hist:[]},{id:t+1,name:'App loan (sample)',cat:'Instant App Loan',orig:50000,bal:42000,rate:28,mode:'reducing',emi:5000,mat:0,hist:[]},{id:t+2,name:'Personal loan (sample)',cat:'Personal Loan',orig:300000,bal:240000,rate:14,mode:'reducing',emi:9500,mat:0,hist:[]}];
+ S.buys=[{id:t+3,name:'Mobile phone (sample)',shop:'Local store',price:30000,down:0,rate:0,tenure:12,fee:0,emi:2500,d0:new Date().toISOString().slice(0,10),paid:3}];save();draw()}
+draw();
+</script></body></html>
