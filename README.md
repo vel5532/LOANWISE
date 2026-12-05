@@ -1,28 +1,30 @@
 # LoanWise Pro
 
-Personal debt manager in a single static file (`index.html`). No build step, no server.
+Personal debt and EMI management.
+A product of GNMS Software Solutions. Developed by Subbulakshmi (Developer).
 
 ## Features
-- Overview dashboard: outstanding debt, monthly and daily commitment, projected debt-free date, balance projection, debt mix, insights
-- Loans: reducing EMI and interest-only (gold/bullet), payment recording with interest and principal split
-- Purchase EMI: total cost, daily EMI commitment vs daily financed cost
-- Fast Closure Simulator: extra monthly payment, lump sum, avalanche or snowball
-- EMI Calculator: reducing, flat, interest-only
-- Adviser: health score, true-cost payoff order, refinance candidates, emergency fund target
-- Backup: JSON and CSV export, JSON import
+- Dashboard: outstanding debt, monthly and daily commitment, projected debt-free date, balance projection, debt mix, payoff timeline
+- Loans, purchase EMIs, gold loans, hand loans with one-tap "EMI paid" recording
+- Credit cards: statement and due cycle, spend and payment entry, utilisation warnings, card rotation, daily "spend today on" guidance
+- EMI calendar with a reminder bell and browser notifications
+- Fast closure simulator, step-up plan, windfall planner, balance transfer and offer comparison
+- Close-loan-today calculator with foreclosure fee, interest to date and GST
+- Debt-free goal planner, stress test, affordability check, salary-day planner
+- Expenses, last-month screenshot import, monthly review, net worth, credit score tracker
+- Reports (print to PDF, Excel, CSV), backup and restore, milestones, light and dark themes
+- Installable web app that works offline after the first load
 
-## Run locally
-Open `index.html` in a browser.
+## Files
+`index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`, `LICENSE`
 
-## Deploy on GitHub Pages
-1. Create a repo and push `index.html` and `README.md` to `main`.
-2. Settings > Pages > Deploy from branch > `main` / root.
-3. Open `https://<your-user>.github.io/<repo>/`.
+## Run
+Open `index.html` in a browser, or host the folder on any static host such as GitHub Pages.
 
 ## Data and privacy
-Data is stored in the browser (localStorage) only. Export a JSON backup regularly.
+All data stays on the device (browser storage). Use Save and Load to back up.
 
-## Roadmap
-Supabase auth and storage, EMI calendar, reminders, PDF/Excel reports, document vault.
+## Disclaimer
+Figures are estimates and not an official lender quotation or financial advice.
 
-Projections are estimates, not an official lender payoff quote.
+(c) 2026 GNMS Software Solutions. All rights reserved.
